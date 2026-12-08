@@ -1,0 +1,8 @@
+[
+  {"id":"T-1001","cliente_id":"C-001","estabelecimento":"Livraria Horizonte","valor_centavos":15990,"status":"liquidada","dias_desde_compra":12,"contestacao_aberta":false},
+  {"id":"T-1002","cliente_id":"C-001","estabelecimento":"Café Estação","valor_centavos":4290,"status":"pendente","dias_desde_compra":1,"contestacao_aberta":false},
+  {"id":"T-1003","cliente_id":"C-001","estabelecimento":"Mercado Aurora","valor_centavos":22000,"status":"liquidada","dias_desde_compra":80,"contestacao_aberta":false},
+  {"id":"T-1004","cliente_id":"C-001","estabelecimento":"Oficina Prisma","valor_centavos":34000,"status":"liquidada","dias_desde_compra":20,"contestacao_aberta":true},
+  {"id":"T-1005","cliente_id":"C-002","estabelecimento":"Cinema Solar","valor_centavos":6500,"status":"liquidada","dias_desde_compra":5,"contestacao_aberta":false},
+  {"id":"T-1006","cliente_id":"C-002","estabelecimento":"Estacionamento Central","valor_centavos":60,"status":"liquidada","dias_desde_compra":2,"contestacao_aberta":false}
+]
