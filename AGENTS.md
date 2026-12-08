@@ -1,6 +1,6 @@
 # Orientações para agentes
 
-Esta POC apoia o gerente na triagem de contestações de compras no cartão. O agente consulta uma compra fictícia e apresenta o motivo da triagem, a orientação ao gerente e uma sugestão de fala para revisão. Consulte o [README](README.md) para o roteiro de demonstração.
+Esta Aplicação apoia o gerente na triagem de contestações de compras no cartão. O agente consulta uma compra fictícia e apresenta o motivo da triagem, a orientação ao gerente e uma sugestão de fala para revisão. Consulte o [README](README.md) para o roteiro de demonstração.
 
 ## Onde trabalhar
 
@@ -21,7 +21,7 @@ Esta POC apoia o gerente na triagem de contestações de compras no cartão. O a
 ## Comportamentos a preservar
 
 - Use dados fictícios e mantenha a consulta em modo de leitura. Valide o par cliente/transação antes de retornar a compra. Uma transação de outro cliente recebe o mesmo resultado de uma transação inexistente.
-- Mantenha a triagem em Python e preserve a ordem das regras: contestação aberta, compra pendente, revisão manual para status inesperado ou idade superior a 60 dias, e encaminhamento para análise nos demais casos válidos. A janela de 60 dias é uma regra fictícia da POC.
+- Mantenha a triagem em Python e preserve a ordem das regras: contestação aberta, compra pendente, revisão manual para status inesperado ou idade superior a 60 dias, e encaminhamento para análise nos demais casos válidos. A janela de 60 dias é uma regra fictícia da Aplicação.
 - Envie ao modelo apenas o resultado, o motivo e a orientação já calculados. A fala é destinada à revisão do gerente. Se a geração falhar, preserve a decisão e a orientação e mantenha o indicador de contingência em `redacao`.
 - Trate `redacao` como origem da fala. `ollama` indica resposta do modelo, `modelo_desativado` indica uso de `--sem-llm` e `contingencia_llm_indisponivel` indica uso do texto fixo após falha na geração.
 - Reserve a saída padrão do servidor para mensagens MCP. Se mudar o contrato da ferramenta, revise o cliente Python e os testes correspondentes.

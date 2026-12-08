@@ -2,7 +2,7 @@
 
 Quando um cliente questiona uma compra no cartão, o gerente informa os identificadores do atendimento e recebe os fatos da transação, o motivo da triagem, a próxima ação recomendada e uma sugestão de fala para revisar.
 
-## Rodar a POC
+## Rodar a Apicação
 
 Pré-requisitos: Go 1.22+, Python 3.11+ e, para a geração de texto, Ollama local. O código Go e Python usa as respectivas bibliotecas padrão.
 
@@ -47,7 +47,7 @@ flowchart LR
 ```
 
 - **Servidor Go.** A ferramenta de leitura `consultar_compra` valida o formato dos identificadores e procura pelo par cliente/transação. Um par incorreto e uma compra inexistente recebem o mesmo resultado. Os dados estão em `mcp-server/transactions.json` e são incorporados ao binário.
-- **Agente Python.** Determina os argumentos, inicia a sessão MCP e aplica as regras na ordem da tabela abaixo. O cliente e o servidor implementam o subconjunto stdio usado pela POC, com inicialização, catálogo e chamada de ferramenta. [Especificação MCP 2025-06-18](https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle).
+- **Agente Python.** Determina os argumentos, inicia a sessão MCP e aplica as regras na ordem da tabela abaixo. O cliente e o servidor implementam o subconjunto stdio usado pela Aplicação, com inicialização, catálogo e chamada de ferramenta. [Especificação MCP 2025-06-18](https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle).
 - **LLM local.** Recebe apenas o resultado, o motivo e a orientação já calculados. O texto é exibido para revisão humana. O agente tem permissão apenas para consultar a compra fictícia e nenhuma operação de contestação ou de estorno é executada.
 - **Escopo do protótipo.** A janela de 60 dias é uma regra fictícia de demonstração. A associação cliente/transação ilustra a delimitação da consulta. Para uso real, a identidade e a autorização do gerente precisariam ser verificadas pelo sistema de atendimento.
 
