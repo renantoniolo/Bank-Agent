@@ -9,7 +9,7 @@ def draft(decision, reason, next_step, model):
         "Você redige a fala de um gerente para um cliente em português do Brasil. "
         "Escreva duas frases curtas, dirigidas ao cliente, sem saudação, nome ou "
         "campos para preencher. Use apenas o motivo e o próximo passo informados. "
-        "Não mencione códigos internos ou POC. Não invente ações concluídas, "
+        "Não mencione códigos internos ou Aplicação. Não invente ações concluídas, "
         "prazos, valores, aprovações ou estornos. Responda apenas com a fala."
     )
     prompt = f"Resultado: {decision}\nMotivo: {reason}\nPróximo passo: {next_step}"

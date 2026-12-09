@@ -23,9 +23,9 @@ def triage(purchase):
         return ("REVISAO_MANUAL", "A situação da compra exige análise.",
                 "Encaminhe o caso ao time responsável.")
     if purchase["dias_desde_compra"] > WINDOW_DAYS:
-        return ("REVISAO_MANUAL", "A compra ultrapassou a janela da POC.",
+        return ("REVISAO_MANUAL", "A compra ultrapassou a janela da Aplicação.",
                 "Encaminhe o caso ao time responsável.")
-    return ("APTA_PARA_ANALISE", "Compra liquidada e dentro da janela da POC.",
+    return ("APTA_PARA_ANALISE", "Compra liquidada e dentro da janela da Aplicação.",
             "Confirme o relato do cliente e encaminhe a solicitação para análise.")
 
 
