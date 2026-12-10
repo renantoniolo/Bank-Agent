@@ -25,6 +25,11 @@ Com o Ollama instalado, execute `ollama serve` em outro terminal caso o serviço
 ollama pull qwen2.5:0.5b
 python3 -m agent --cliente C-001 --transacao T-1001
 ```
+Com outro modelo instalado, execute `ollama list` pegue o nome do modelo e forneça no final do comando:
+
+```sh
+python3 -m agent --cliente C-001 --transacao T-1001 --modelo ministral-3:3b
+```
 
 A resposta identifica a origem da sugestão em `redacao`. O valor `ollama` confirma que o modelo respondeu. Se o serviço falhar ou devolver uma resposta inválida, a mesma triagem acompanha uma fala fixa e o campo indica `contingencia_llm_indisponivel`. A opção `--modelo` permite selecionar outro modelo instalado. Referências: [API do Ollama](https://docs.ollama.com/api/generate) e [Qwen2.5 0.5B](https://ollama.com/library/qwen2.5:0.5b).
 
