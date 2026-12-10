@@ -36,6 +36,7 @@ const protocol = "2025-06-18"
 var clientID = regexp.MustCompile(`^C-[0-9]{3}$`)
 var transactionID = regexp.MustCompile(`^T-[0-9]{4}$`)
 
+// Função que formata o resultado de uma ferramenta MCP, incluindo o conteúdo estruturado e o status de erro.
 func toolResult(payload object, failed bool) object {
 	body, _ := json.Marshal(payload)
 	return object{
@@ -49,6 +50,9 @@ func rpcError(code int, message string) object {
 	return object{"code": code, "message": message}
 }
 
+// Função que trata a chamada de uma ferramenta específica no servidor MCP.
+// Recebe os parâmetros da ferramenta e a lista de transações fictícias.
+// Retorna o resultado da ferramenta ou um erro RPC.
 func call(params json.RawMessage, transactions []transaction) (any, object) {
 	var input struct {
 		Name string            `json:"name"`
@@ -70,6 +74,7 @@ func call(params json.RawMessage, transactions []transaction) (any, object) {
 	return toolResult(object{"codigo": "COMPRA_NAO_ENCONTRADA"}, true), nil
 }
 
+// Função que despacha a requisição para o método apropriado com base no JSON-RPC.
 func dispatch(req request, transactions []transaction, initialized *bool) (any, object) {
 	switch req.Method {
 	case "initialize":
@@ -113,6 +118,8 @@ func respond(enc *json.Encoder, id json.RawMessage, result any, failure object) 
 	return enc.Encode(response)
 }
 
+// Função que inicia o loop de atendimento do servidor MCP, processando requisições JSON-RPC.
+// Fica esperando requisições JSON-RPC no stdin e responde no stdout.
 func serve(transactions []transaction) error {
 	input := bufio.NewScanner(os.Stdin)
 	output := json.NewEncoder(os.Stdout)
@@ -141,6 +148,8 @@ func serve(transactions []transaction) error {
 	return input.Err()
 }
 
+// Ponto de entrada do servidor MCP. Incializa quando o phyton iniciar o servidor.
+// carrega as transações fictícias a partir do fixture JSON.
 func main() {
 	var transactions []transaction
 	err := json.Unmarshal(fixture, &transactions)

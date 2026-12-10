@@ -11,7 +11,7 @@ from .mcp import MCPClient, MCPError
 SERVER = Path(__file__).resolve().parents[1] / "bin" / "bank-mcp"
 WINDOW_DAYS = 60
 
-
+# Função que realiza a triagem de uma compra com base em seu status e tempo desde a compra.
 def triage(purchase):
     if purchase["contestacao_aberta"]:
         return ("EM_ANDAMENTO", "Já existe uma contestação para a compra.",
@@ -28,12 +28,13 @@ def triage(purchase):
     return ("APTA_PARA_ANALISE", "Compra liquidada e dentro da janela da Aplicação.",
             "Confirme o relato do cliente e encaminhe a solicitação para análise.")
 
-
+# Função que realiza a triagem de uma compra com base em seu status e tempo desde a compra.
 async def lookup(server, client, transaction):
     process = await asyncio.create_subprocess_exec(
         server, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
     )
     try:
+        # Inicializa o cliente MCP e estabelece comunicação com o servidor.
         mcp = MCPClient(process)
         await mcp.initialize()
         return await mcp.call("consultar_compra", {
@@ -50,8 +51,9 @@ async def lookup(server, client, transaction):
                 pass
             await process.wait()
 
-
+# Função que realiza a consulta de uma transação no servidor MCP.
 async def run(args):
+    # Realiza a consulta da transação no servidor MCP.
     result = await lookup(args.servidor, args.cliente, args.transacao)
     data = result["structuredContent"]
     if result.get("isError"):
@@ -64,16 +66,18 @@ async def run(args):
         }
 
     purchase = data["compra"]
+    # Realiza a triagem da compra obtida.
     decision, reason, next_step = triage(purchase)
     text = f"Entendo sua preocupação. {reason} Posso ajudar com o próximo passo."
     source = "modelo_desativado"
+    # Se o argumento --sem-llm não for fornecido, tenta gerar o texto usando o modelo LLM.
     if not args.sem_llm:
         try:
             text = await asyncio.to_thread(draft, decision, reason, next_step, args.modelo)
             source = "ollama"
         except (URLError, TimeoutError, ValueError, KeyError, TypeError):
             source = "contingencia_llm_indisponivel"
-
+    # Retorna o resultado da triagem, incluindo a sugestão de fala e a fonte do texto.
     return {
         "resultado": decision,
         "motivo": reason,
@@ -83,7 +87,7 @@ async def run(args):
         "redacao": source,
     }
 
-
+# Função principal do script, aqui inicia a execução do programa.
 def main():
     parser = argparse.ArgumentParser(description="Triagem de contestação de compra.")
     parser.add_argument("--cliente", required=True, help="Identificador como C-001.")

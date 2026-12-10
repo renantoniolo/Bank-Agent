@@ -13,11 +13,13 @@ class MCPClient:
         self.process = process
         self.request_id = 0
 
+    # Inicializa o cliente MCP com o processo fornecido.
     async def send(self, message):
         payload = json.dumps({"jsonrpc": "2.0", **message}).encode()
         self.process.stdin.write(payload + b"\n")
         await self.process.stdin.drain()
-
+        
+    # Envia uma mensagem JSON-RPC para o servidor MCP.
     async def request(self, method, params=None):
         self.request_id += 1
         message = {"id": self.request_id, "method": method}
@@ -35,6 +37,7 @@ class MCPClient:
             raise MCPError(response["error"]["message"])
         return response["result"]
 
+    # Inicializa a comunicação com o servidor MCP e verifica compatibilidade.
     async def initialize(self):
         version = "2025-06-18"
         result = await self.request("initialize", {
@@ -46,5 +49,6 @@ class MCPClient:
             raise MCPError("Servidor MCP incompatível.")
         await self.send({"method": "notifications/initialized"})
 
+    # Realiza a chamada de uma ferramenta específica no servidor MCP.
     async def call(self, name, arguments):
         return await self.request("tools/call", {"name": name, "arguments": arguments})
